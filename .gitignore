@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# VS Code personal state
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# Temporary / scratch files
+*.tmp
+*.bak
+__pycache__/
+data/
+host_telemetry_*.json
+

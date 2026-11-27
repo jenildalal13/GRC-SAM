@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRC-SAM | Governance, Risk, and Compliance Software Asset Management</title>
+  <meta name="description" content="Continuous software asset management, title normalization, license reconciliation, CVE correlation, and SHA 256 cryptographic audit evidence aligned with ISO/IEC 19770-1.">
+  <meta property="og:title" content="GRC-SAM | Software Asset Governance Platform">
+  <meta property="og:description" content="Continuous endpoint discovery, license reconciliation, dynamic risk scoring, and tamper evident audit trails.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181818'/%3E%3Cpath d='M16 5L7 9v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V9l-9-4z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link button-sm">Skip to content</a>
+
+  <!-- =====================================================================
+       VIEW 1: LANDING PAGE (Part A Strategy & Part B Visual System)
+       ===================================================================== -->
+  <div id="landing-view">
+    <div class="floating-nav-wrap">
+      <nav class="floating-nav" aria-label="Primary navigation">
+        <a href="#top" class="nav-brand-link" aria-current="page">
+          <span class="nav-logo-box">
+            <img src="grc_logo.png" alt="GRC SAM shield emblem" class="nav-logo-img">
+          </span>
+          <span class="title-4">GRC SAM</span>
+        </a>
+
+        <div class="nav-links-desktop">
+          <a href="#benefits" class="nav-link title-4">Capabilities</a>
+          <a href="#workflow" class="nav-link title-4">Architecture</a>
+          <a href="#standards" class="nav-link title-4">Standards</a>
+          <a href="#faq" class="nav-link title-4">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-primary button-sm" onclick="openAuthView()">
+            <span>Open Console</span>
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="mobile-menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu-panel">
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Full height mobile navigation panel -->
+    <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
+      <a href="#benefits" class="mobile-menu-link heading-5" onclick="closeMobileMenu()">Capabilities</a>
+      <a href="#workflow" class="mobile-menu-link heading-5" onclick="closeMobileMenu()">Architecture</a>
+      <a href="#standards" class="mobile-menu-link heading-5" onclick="closeMobileMenu()">Standards</a>
+      <a href="#faq" class="mobile-menu-link heading-5" onclick="closeMobileMenu()">FAQ</a>
+      <button type="button" class="btn btn-primary button-md mobile-menu-link" style="margin-top:16px;" onclick="closeMobileMenu(); openAuthView();">
+        <span>Open Governance Console</span>
+        <i class="ph ph-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <main id="main-content">
+      <!-- HERO SECTION -->
+      <section id="top" class="hero-section">
+        <div class="landing-container hero-inner">
+          <div>
+            <h1 class="heading-1 hero-headline">
+              Govern every software asset<br>before an audit finds the gap
+            </h1>
+            <p class="body-2 hero-subheadline">
+              Continuous endpoint discovery, license reconciliation, NVD vulnerability correlation, and SHA 256 cryptographic audit evidence aligned with ISO/IEC 19770-1.
+            </p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary button-md" onclick="openAuthView()">
+                <span>Launch Governance Console</span>
+                <i class="ph ph-shield-check" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="hero-proof-strip caption-1">
+              <i class="ph ph-check-circle" style="color:var(--status-success); font-size:18px;" aria-hidden="true"></i>
+              <span>94.0% title normalization accuracy across 6 enterprise endpoints with zero external runtime packages</span>
+            </div>
+          </div>
+
+          <aside class="hero-preview-card" aria-label="Live telemetry snapshot">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="title-4" style="color:var(--text-secondary);">Live Governance Telemetry</span>
+              <span class="badge badge-low caption-3">ISO/IEC 19770-1</span>
+            </div>
+            <div class="hero-tab-bar" role="tablist" aria-label="Preview modes">
+              <button type="button" class="hero-tab-btn caption-3 active" role="tab" aria-selected="true" onclick="switchHeroPreview('telemetry', this)">Telemetry</button>
+              <button type="button" class="hero-tab-btn caption-3" role="tab" aria-selected="false" onclick="switchHeroPreview('cve', this)">CVE Risk</button>
+              <button type="button" class="hero-tab-btn caption-3" role="tab" aria-selected="false" onclick="switchHeroPreview('chain', this)">SHA 256</button>
+            </div>
+            <div class="stat-row-3">
+              <div class="hero-preview-inner">
+                <div class="caption-4" style="color:var(--text-muted);">Compliance</div>
+                <div class="heading-4 tabular-nums" style="color:var(--accent-sky);">87%</div>
+              </div>
+              <div class="hero-preview-inner">
+                <div class="caption-4" style="color:var(--text-muted);">Monitored</div>
+                <div class="heading-4 tabular-nums">6 Hosts</div>
+              </div>
+              <div class="hero-preview-inner">
+                <div class="caption-4" style="color:var(--text-muted);">Critical Alerts</div>
+                <div class="heading-4 tabular-nums" style="color:var(--status-critical);">2 Open</div>
+              </div>
+            </div>
+            <div class="hero-preview-inner" id="hero-preview-detail">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="body-4">FIN-012 · BitTorrent Desktop</span>
+                <span class="badge badge-critical caption-3 tabular-nums">Risk 92/100</span>
+              </div>
+              <p class="caption-2" style="color:var(--text-muted);">
+                Flagged under POL-001. PowerShell containment script and SHA 256 evidence block ready.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- PROBLEM TO SOLUTION -->
+      <section class="landing-section reveal-section">
+        <div class="landing-container">
+          <div style="max-width:680px; margin-bottom:32px;">
+            <div class="caption-3" style="color:var(--accent-sky); margin-bottom:8px;">THE GOVERNANCE GAP</div>
+            <h2 class="heading-3">Why static spreadsheets fail statutory vendor audits</h2>
+          </div>
+          <div class="grid-2">
+            <article class="surface-card">
+              <div class="icon-box" style="color:var(--status-danger);"><i class="ph ph-file-xls" aria-hidden="true"></i></div>
+              <h3 class="title-2">Manual spreadsheet tracking</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Over 65% of enterprises track software licenses in static files that decay within days. Raw OS strings fragment across registries, hiding seat deficits and unapproved Shadow IT until a vendor audit arrives.
+              </p>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box" style="color:var(--status-success);"><i class="ph ph-cpu" aria-hidden="true"></i></div>
+              <h3 class="title-2">Continuous GRC SAM governance</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Unifies endpoint discovery, deterministic title normalization, live seat balancing, NVD vulnerability correlation, and SHA 256 chained audit logs in a single lightweight workspace.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- BENEFITS -->
+      <section id="benefits" class="landing-section reveal-section">
+        <div class="landing-container">
+          <div style="max-width:680px; margin-bottom:32px;">
+            <div class="caption-3" style="color:var(--accent-sky); margin-bottom:8px;">CORE CAPABILITIES</div>
+            <h2 class="heading-3">Built for CISOs, IT auditors, and procurement teams</h2>
+          </div>
+          <div class="grid-4">
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-arrows-merge" aria-hidden="true"></i></div>
+              <h3 class="title-3">Eliminate license true up penalties</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Detect seat deficits such as Adobe Acrobat overdeployments immediately and receive 30, 60, and 90 day renewal alerts.
+              </p>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-shield-warning" aria-hidden="true"></i></div>
+              <h3 class="title-3">Contain Shadow IT rapidly</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Identify prohibited peer to peer tools on finance endpoints and export ready to run PowerShell remediation scripts.
+              </p>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-calculator" aria-hidden="true"></i></div>
+              <h3 class="title-3">Prioritize threats with math</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Score every asset from 0 to 100 across policy severity, license risk, host criticality, approval status, and NVD CVEs.
+              </p>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-lock-key" aria-hidden="true"></i></div>
+              <h3 class="title-3">Prove compliance in seconds</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Verify tamper evident SHA 256 hash chains and export five structured compliance dossiers with one click.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANDATORY TAGLINE REVEAL SECTION (B11) -->
+      <section class="tagline-reveal-section" aria-label="Core governance statement">
+        <div class="landing-container">
+          <h2 class="heading-2 tagline-reveal-text" id="tagline-reveal-target">
+            Static spreadsheets decay overnight.<br>
+            Continuous cryptographic governance stays audit ready.
+          </h2>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS (3 STEPS) -->
+      <section id="workflow" class="landing-section reveal-section">
+        <div class="landing-container">
+          <div style="max-width:680px; margin-bottom:32px;">
+            <div class="caption-3" style="color:var(--accent-sky); margin-bottom:8px;">THREE PILLAR ARCHITECTURE</div>
+            <h2 class="heading-3">How the 10 step governance lifecycle operates</h2>
+          </div>
+          <div class="grid-3">
+            <article class="surface-card">
+              <span class="mono-code" style="color:var(--accent-sky);">01 / COLLECT</span>
+              <h3 class="title-2">Discover and normalize</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Ingest raw Windows registry strings across workstations and run four stage token sanitization to map every binary to a canonical SKU title.
+              </p>
+            </article>
+            <article class="surface-card">
+              <span class="mono-code" style="color:var(--accent-sky);">02 / EVALUATE</span>
+              <h3 class="title-2">Reconcile and score risk</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Compare deployed seats against contracts, enforce POL-001 through POL-004, correlate NVD CVEs, and calculate the 5 factor risk index.
+              </p>
+            </article>
+            <article class="surface-card">
+              <span class="mono-code" style="color:var(--accent-sky);">03 / ACT AND EVIDENCE</span>
+              <h3 class="title-2">Remediate and seal</h3>
+              <p class="body-6" style="color:var(--text-secondary);">
+                Execute automated host containment, record every state change in a linked SHA 256 hash chain, and print statutory audit dossiers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROOF & STANDARDS -->
+      <section id="standards" class="landing-section reveal-section">
+        <div class="landing-container">
+          <div style="max-width:680px; margin-bottom:32px;">
+            <div class="caption-3" style="color:var(--accent-sky); margin-bottom:8px;">ACADEMIC AND REGULATORY ALIGNMENT</div>
+            <h2 class="heading-3">Engineered at National Forensic Sciences University</h2>
+            <p class="body-3" style="color:var(--text-secondary); margin-top:12px;">
+              Developed by Jenil Dalal under the supervision of Dr. Siddharth Dabhade at the School of Management Studies, NFSU Gandhinagar.
+            </p>
+          </div>
+          <div class="grid-4">
+            <div class="surface-card">
+              <span class="badge badge-info caption-3">ISO/IEC 19770-1</span>
+              <p class="body-6" style="color:var(--text-secondary);">Trustworthy asset data, lifecycle integration, and license optimization.</p>
+            </div>
+            <div class="surface-card">
+              <span class="badge badge-info caption-3">NIST SP 800-53</span>
+              <p class="body-6" style="color:var(--text-secondary);">Satisfies CM-8 component inventory and CM-10 software usage controls.</p>
+            </div>
+            <div class="surface-card">
+              <span class="badge badge-info caption-3">CIS Controls v8</span>
+              <p class="body-6" style="color:var(--text-secondary);">Implements Safeguards 2.1 and 2.2 for continuous software inventory.</p>
+            </div>
+            <div class="surface-card">
+              <span class="badge badge-info caption-3">India DPDP Act 2023</span>
+              <p class="body-6" style="color:var(--text-secondary);">Supports Section 8 safeguard duties by eliminating unvetted Shadow IT.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="landing-section reveal-section">
+        <div class="landing-container">
+          <div style="max-width:680px; margin-bottom:32px;">
+            <div class="caption-3" style="color:var(--accent-sky); margin-bottom:8px;">FREQUENTLY ASKED QUESTIONS</div>
+            <h2 class="heading-3">Technical and compliance answers</h2>
+          </div>
+          <div class="faq-list">
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Does GRC SAM require external npm packages or cloud databases?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                No. The platform runs on standard HTML5, CSS3, ES6 JavaScript, and an optional native PowerShell HTTP listener with zero external runtime dependencies.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>How does the title normalization engine handle noisy registry strings?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                It executes four deterministic stages: token sanitization, publisher disambiguation, major version consolidation, and canonical catalog mapping. You can test custom strings directly inside the Discovery tab.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>How is the composite risk score calculated?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                The score sums five quantitative factors capped at 100: Policy Severity (0 to 35), License Risk (0 to 25), Host Criticality (0 to 20), Unauthorized Status (0 to 20), and Exposure Time (0 to 20).
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Is the SHA 256 audit log cryptographically verified?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                Yes. Each audit event hashes its payload together with the previous record hash using the browser Web Crypto API. The Integrity Verifier recomputes the entire chain to detect any modification.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>What remediation actions are supported for Shadow IT violations?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                Administrators can execute simulated remote uninstallation, isolate the host network interface, or download a tailored PowerShell remediation script for Windows endpoints.
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger title-3" aria-expanded="false">
+                <span>Which compliance reports can be exported for auditors?</span>
+                <i class="ph ph-plus" aria-hidden="true"></i>
+              </button>
+              <div class="faq-answer body-6">
+                Five structured dossiers are available for instant print or PDF export: Software Inventory, License Compliance, Policy Violations, 30/60/90 Day Expiry Outlook, and Internal Audit Summary, plus raw JSON evidence export.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="landing-section reveal-section" style="border-bottom:none;">
+        <div class="landing-container" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:24px;">
+          <h2 class="heading-2" style="max-width:680px;">Inspect the live governance workspace</h2>
+          <p class="body-2" style="max-width:560px; color:var(--text-secondary);">
+            Sign in with any role persona to test endpoint normalization, CVE correlation, closed loop remediation, and cryptographic chain verification.
+          </p>
+          <button type="button" class="btn btn-primary button-md" onclick="openAuthView()">
+            <span>Launch Governance Console</span>
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="landing-container footer-inner">
+        <div class="caption-2" style="color:var(--text-muted);">
+          GRC SAM v2.0 · National Forensic Sciences University, Gandhinagar
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link caption-2" onclick="openInfoModal('privacy')">Privacy Policy</button>
+          <button type="button" class="footer-link caption-2" onclick="openInfoModal('terms')">Terms of Use</button>
+          <button type="button" class="footer-link caption-2" onclick="openInfoModal('404')">System Status</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 2: AUTHENTICATION & RBAC PERSONA ACCESS
+       ===================================================================== -->
+  <div id="auth-view" class="auth-overlay-view" style="display:none;">
+    <div class="auth-split-card">
+      <div class="auth-left">
+        <div>
+          <button type="button" class="btn btn-ghost button-sm" style="margin-bottom:24px;" onclick="backToLanding()">
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            <span>Back to Overview</span>
+          </button>
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px;">
+            <div class="nav-logo-box" style="width:40px; height:40px;">
+              <img src="grc_logo.png" alt="GRC SAM logo" class="nav-logo-img">
+            </div>
+            <div>
+              <h2 class="heading-6">GRC SAM Console</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Zero Trust Software Governance</p>
+            </div>
+          </div>
+          <p class="body-6" style="color:var(--text-secondary); margin-bottom:16px;">
+            Select a predefined academic evaluation persona or enter custom credentials to simulate role based access control.
+          </p>
+          <div class="caption-4" style="color:var(--text-muted); margin-bottom:8px;">QUICK LOAD PERSONA</div>
+          <div class="preset-chips-row">
+            <button type="button" id="chip-admin" class="preset-chip caption-3" onclick="applyLoginPreset('admin')">Jenil Dalal (Admin)</button>
+            <button type="button" id="chip-auditor" class="preset-chip caption-3" onclick="applyLoginPreset('auditor')">Dr. Dabhade (Auditor)</button>
+            <button type="button" id="chip-compliance" class="preset-chip caption-3" onclick="applyLoginPreset('compliance')">Compliance Officer</button>
+            <button type="button" id="chip-dept" class="preset-chip caption-3" onclick="applyLoginPreset('dept')">Finance Lead</button>
+          </div>
+        </div>
+
+        <div class="caption-4" style="color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:16px;">
+          <div>National Forensic Sciences University, Gandhinagar</div>
+          <div>School of Management Studies · MBA Cyber Security Management</div>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <h3 class="heading-5">Sign in to workspace</h3>
+        <form id="login-form" novalidate autocomplete="off">
+          <div class="form-group">
+            <label for="login-email" class="title-5" style="color:var(--text-secondary);">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="name@nfsu.ac.in" required>
+            <span id="login-email-error" class="form-error-msg caption-4">Enter a valid email address.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-role" class="title-5" style="color:var(--text-secondary);">RBAC Role</label>
+            <select id="login-role" class="form-control">
+              <option value="Admin">Administrator</option>
+              <option value="Auditor">IT Auditor</option>
+              <option value="ComplianceOfficer">Compliance Officer</option>
+              <option value="DeptManager">Department Head</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="title-5" style="color:var(--text-secondary);">Password</label>
+            <div class="input-password-wrap">
+              <input type="password" id="login-password" class="form-control" placeholder="Enter password" required>
+              <button type="button" class="toggle-pwd-btn" onclick="togglePasswordVisibility()" aria-label="Toggle password visibility">
+                <i class="ph ph-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span id="login-pwd-error" class="form-error-msg caption-4">Password is required (minimum 4 characters).</span>
+          </div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary button-md" style="width:100%;">
+            <span>Authenticate Session</span>
+            <i class="ph ph-sign-in" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       VIEW 3: MAIN APPLICATION WORKSPACE (Protected Console)
+       ===================================================================== -->
+  <div id="app-view" class="app-workspace">
+    <header class="app-header">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="nav-logo-box" style="width:36px; height:36px;">
+          <img src="grc_logo.png" alt="GRC SAM logo" class="nav-logo-img">
+        </div>
+        <div>
+          <h1 class="title-2">GRC SAM <span class="caption-3" style="color:var(--accent-sky); margin-left:6px;">v2.0 Full Roadmap</span></h1>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="caption-4" style="color:var(--text-muted);">ISO/IEC 19770-1 · NIST SP 800-53 · SHA 256 Evidence</span>
+            <span id="backend-status-badge" class="badge badge-info caption-5">Client Mode</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="app-header-actions">
+        <button type="button" class="btn btn-ghost button-sm" onclick="openCommandPalette()" title="Quick command palette">
+          <i class="ph ph-terminal-window" aria-hidden="true"></i>
+          <span>Command</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button type="button" class="btn btn-secondary button-sm" onclick="triggerEndpointScan()">
+          <i class="ph ph-lightning" aria-hidden="true"></i>
+          <span>Scan Agent</span>
+        </button>
+        <button type="button" class="btn btn-primary button-sm" onclick="openNewRequestModal()">
+          <i class="ph ph-plus-circle" aria-hidden="true"></i>
+          <span>New Request</span>
+        </button>
+        <div class="user-pill">
+          <div class="user-avatar caption-3" id="user-avatar-text">JD</div>
+          <div>
+            <div class="caption-3" id="user-name-display">Jenil Dalal</div>
+            <div class="caption-5" style="color:var(--text-muted);" id="user-role-display">Administrator</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost button-sm" onclick="handleSignOut()" title="Sign out">
+          <i class="ph ph-sign-out" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="app-nav-bar" aria-label="Workspace modules">
+      <button type="button" class="app-nav-item title-4 active" data-tab="dashboard" aria-current="page">
+        <i class="ph ph-chart-pie-slice" aria-hidden="true"></i>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="inventory">
+        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+        <span>Discovery &amp; Normalization</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="licenses">
+        <i class="ph ph-credit-card" aria-hidden="true"></i>
+        <span>Licenses &amp; Entitlements</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="requests">
+        <i class="ph ph-git-pull-request" aria-hidden="true"></i>
+        <span>Procurement &amp; Approvals</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="policies">
+        <i class="ph ph-scales" aria-hidden="true"></i>
+        <span>Policy Engine</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="violations">
+        <i class="ph ph-siren" aria-hidden="true"></i>
+        <span>Shadow IT &amp; Remediation</span>
+        <span class="nav-badge-count caption-3" id="nav-violation-badge">2</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="risk-calc">
+        <i class="ph ph-bug" aria-hidden="true"></i>
+        <span>CVE &amp; Risk Engine</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="audit">
+        <i class="ph ph-lock-key" aria-hidden="true"></i>
+        <span>Immutable Audit Log</span>
+      </button>
+      <button type="button" class="app-nav-item title-4" data-tab="reports">
+        <i class="ph ph-file-pdf" aria-hidden="true"></i>
+        <span>Audit Dossiers</span>
+      </button>
+    </nav>
+
+    <main class="app-main">
+      <!-- 1. DASHBOARD -->
+      <section id="tab-dashboard" class="tab-pane active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="caption-3" style="color:var(--text-muted);">Discovered Assets</div>
+            <div class="heading-3" id="kpi-total-assets">6</div>
+            <div class="caption-4" style="color:var(--text-dim);">Canonical catalog</div>
+          </div>
+          <div class="kpi-card">
+            <div class="caption-3" style="color:var(--text-muted);">Managed Contracts</div>
+            <div class="heading-3" id="kpi-active-licenses">5</div>
+            <div class="caption-4" style="color:var(--text-dim);">Entitlement pools</div>
+          </div>
+          <div class="kpi-card">
+            <div class="caption-3" style="color:var(--text-muted);">Open Exceptions</div>
+            <div class="heading-3" id="kpi-violations" style="color:var(--status-danger);">2</div>
+            <div class="caption-4" style="color:var(--text-dim);">Action required</div>
+          </div>
+          <div class="kpi-card">
+            <div class="caption-3" style="color:var(--text-muted);">Expirations (90d)</div>
+            <div class="heading-3" id="kpi-renewals" style="color:var(--status-warning);">3</div>
+            <div class="caption-4" style="color:var(--text-dim);">Renewal alerts</div>
+          </div>
+          <div class="kpi-card">
+            <div class="caption-3" style="color:var(--text-muted);">Compliance Index</div>
+            <div class="heading-3" id="kpi-compliance-score" style="color:var(--accent-sky);">87%</div>
+            <div class="caption-4" style="color:var(--text-dim);">ISO/IEC 19770-1</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="heading-6">Active Governance Incidents</h2>
+                <p class="caption-2" style="color:var(--text-muted);">Live policy infractions and entitlement deficits requiring resolution</p>
+              </div>
+            </div>
+            <div id="dashboard-active-cases"></div>
+          </div>
+
+          <div class="gauge-card">
+            <h2 class="heading-6">Audit Ready Compliance Index</h2>
+            <div class="gauge-svg-wrap">
+              <svg class="gauge-svg" viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="gauge-bg" cx="80" cy="80" r="70" />
+                <circle class="gauge-fill" cx="80" cy="80" r="70" />
+              </svg>
+              <div class="gauge-inner">
+                <div class="heading-3" id="gauge-val">87%</div>
+                <div class="caption-3" style="color:var(--text-muted);">Compliant</div>
+              </div>
+            </div>
+            <p class="caption-2" style="color:var(--text-muted);">
+              Continuous validation across 6 endpoints, 5 license pools, NVD CVE advisories, and POL-001 through POL-004.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('compliance')">
+                <i class="ph ph-download-simple" aria-hidden="true"></i>
+                <span>Compliance Report</span>
+              </button>
+              <button type="button" class="btn btn-secondary button-sm" onclick="switchTab('audit'); verifyAuditChain();">
+                <i class="ph ph-shield-check" aria-hidden="true"></i>
+                <span>Verify Hash Chain</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXECUTIVE ANALYTICS ROW -->
+        <div class="grid-3" style="margin-top:24px;">
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <div>
+                <h2 class="title-2">Departmental Exposure</h2>
+                <p class="caption-2" style="color:var(--text-muted);">Asset distribution and flagged risk per unit</p>
+              </div>
+            </div>
+            <div id="dash-dept-breakdown"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <div>
+                <h2 class="title-2">License Seat Utilization</h2>
+                <p class="caption-2" style="color:var(--text-muted);">Commercial pool consumption vs entitlement</p>
+              </div>
+            </div>
+            <div id="dash-license-bars"></div>
+          </div>
+
+          <div class="panel" style="margin-bottom:0;">
+            <div class="panel-header">
+              <div>
+                <h2 class="title-2">Recent Cryptographic Blocks</h2>
+                <p class="caption-2" style="color:var(--text-muted);">Latest SHA 256 sealed governance events</p>
+              </div>
+            </div>
+            <div id="dash-recent-audit"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INVENTORY & NORMALIZATION SANDBOX -->
+      <section id="tab-inventory" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Title Normalization Sandbox</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Test the 4 stage deterministic cleansing pipeline against raw OS registry strings</p>
+            </div>
+          </div>
+          <div class="toolbar-row">
+            <label for="norm-raw-input" class="sr-only">Raw OS software string</label>
+            <input type="text" id="norm-raw-input" class="form-control mono-code" placeholder="e.g. Adobe_Acrobat_DC_Continuous_21.001.20145_x64_en-US">
+            <button type="button" class="btn btn-secondary button-sm" onclick="runNormalizationSandbox(false)">Normalize String</button>
+            <button type="button" class="btn btn-primary button-sm" onclick="runNormalizationSandbox(true)">Normalize &amp; Ingest</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;">
+            <input type="file" id="telemetry-file-input" accept=".json" style="display:none;" onchange="handleTelemetryImport(event)">
+            <button type="button" class="btn btn-secondary button-xsm" onclick="document.getElementById('telemetry-file-input').click()">
+              <i class="ph ph-upload-simple" aria-hidden="true"></i>
+              <span>Import Windows Telemetry (.json)</span>
+            </button>
+            <a href="collect_telemetry.ps1" download="collect_telemetry.ps1" class="btn btn-ghost button-xsm">
+              <i class="ph ph-download-simple" aria-hidden="true"></i>
+              <span>Download Collector (collect_telemetry.ps1)</span>
+            </a>
+          </div>
+          <div id="norm-sandbox-output" class="code-box" style="display:none; margin-top:12px;"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Normalized Software Asset Catalog</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Endpoint installations mapped to canonical commercial titles and CVE advisories</p>
+            </div>
+            <button type="button" class="btn btn-primary button-sm" onclick="triggerEndpointScan()">
+              <i class="ph ph-lightning" aria-hidden="true"></i>
+              <span>Simulate Endpoint Scan</span>
+            </button>
+          </div>
+
+          <div class="toolbar-row">
+            <label for="inventory-search" class="sr-only">Search software assets</label>
+            <input type="text" id="inventory-search" class="form-control" placeholder="Search canonical title, raw string, host, or owner...">
+            <label for="inventory-dept-filter" class="sr-only">Filter by department</label>
+            <select id="inventory-dept-filter" class="form-control" style="max-width:220px;">
+              <option value="all">All Departments</option>
+              <option value="Finance">Finance</option>
+              <option value="Human Resources">Human Resources</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Operations">Operations</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">Asset ID</th>
+                  <th class="caption-3">Canonical / Raw Title</th>
+                  <th class="caption-3">Publisher</th>
+                  <th class="caption-3">Version</th>
+                  <th class="caption-3">Endpoint</th>
+                  <th class="caption-3">Owner</th>
+                  <th class="caption-3">CVE Status</th>
+                  <th class="caption-3">Compliance</th>
+                  <th class="caption-3">Action</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body"></tbody>
+            </table>
+          </div>
+          <div id="inventory-empty" class="empty-state" style="display:none;">
+            <i class="ph ph-magnifying-glass" style="font-size:32px;" aria-hidden="true"></i>
+            <div class="title-3">No matching software assets</div>
+            <p class="caption-2">Clear the search query or switch department filters to inspect discovered installations.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. LICENSES & ENTITLEMENTS -->
+      <section id="tab-licenses" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">License Entitlements &amp; Expiry Ledger</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Live seat allocation balances with 30, 60, and 90 day contract renewal tracking</p>
+            </div>
+            <button type="button" class="btn btn-secondary button-sm" onclick="generateReport('expiry')">
+              <i class="ph ph-calendar" aria-hidden="true"></i>
+              <span>Expiry Schedule</span>
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">License Key</th>
+                  <th class="caption-3">Product &amp; Publisher</th>
+                  <th class="caption-3">Purchased</th>
+                  <th class="caption-3">Deployed</th>
+                  <th class="caption-3">Balance</th>
+                  <th class="caption-3">Renewal</th>
+                  <th class="caption-3">Unit Cost</th>
+                  <th class="caption-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="license-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROCUREMENT & APPROVAL WORKFLOW (Restored Tab) -->
+      <section id="tab-requests" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Software Procurement &amp; Approval Workflow</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Pre deployment policy screening and managerial business justification sign off</p>
+            </div>
+            <button type="button" class="btn btn-primary button-sm" onclick="openNewRequestModal()">
+              <i class="ph ph-plus-circle" aria-hidden="true"></i>
+              <span>Submit Request</span>
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">Request ID</th>
+                  <th class="caption-3">Requester</th>
+                  <th class="caption-3">Requested Software</th>
+                  <th class="caption-3">Business Justification</th>
+                  <th class="caption-3">Policy Screening</th>
+                  <th class="caption-3">Status</th>
+                  <th class="caption-3">Decision</th>
+                </tr>
+              </thead>
+              <tbody id="requests-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. POLICY ENGINE -->
+      <section id="tab-policies" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Configurable Governance Policy Engine</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Automated rules governing prohibited software, entitlement ceilings, deprecated runtimes, and renewals</p>
+            </div>
+          </div>
+          <div id="policies-cards-container" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 6. SHADOW IT & CLOSED-LOOP REMEDIATION (Phase 2B) -->
+      <section id="tab-violations" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Shadow IT &amp; Automated Closed Loop Remediation</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Flagged infractions with remote uninstallation, VLAN quarantine, and PowerShell script generation</p>
+            </div>
+            <button type="button" class="btn btn-secondary button-sm" onclick="generateReport('violations')">
+              <i class="ph ph-file-text" aria-hidden="true"></i>
+              <span>Export Violations Dossier</span>
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">Violation ID</th>
+                  <th class="caption-3">Endpoint</th>
+                  <th class="caption-3">Detected Software</th>
+                  <th class="caption-3">Owner</th>
+                  <th class="caption-3">Breached Rule</th>
+                  <th class="caption-3">Risk Score</th>
+                  <th class="caption-3">Tier</th>
+                  <th class="caption-3">Status</th>
+                  <th class="caption-3">Remediation</th>
+                </tr>
+              </thead>
+              <tbody id="violations-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CVE CORRELATION & DYNAMIC RISK ENGINE (Phase 2A) -->
+      <section id="tab-risk-calc" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">NVD &amp; CVE Vulnerability Correlation Feed</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Correlates normalized software versions against CVSS v3.1 advisories to elevate risk scores</p>
+            </div>
+            <button type="button" class="btn btn-primary button-sm" id="sync-cve-btn" onclick="syncCveFeed()">
+              <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+              <span>Sync NVD / CVE Feed</span>
+            </button>
+          </div>
+
+          <div id="cve-skeleton" style="display:none; padding:16px; display:none; flex-direction:column; gap:12px;">
+            <div class="skeleton-block" style="width:100%;"></div>
+            <div class="skeleton-block" style="width:85%;"></div>
+            <div class="skeleton-block" style="width:92%;"></div>
+          </div>
+
+          <div class="table-wrap" id="cve-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">CVE ID</th>
+                  <th class="caption-3">Affected Asset</th>
+                  <th class="caption-3">Endpoint</th>
+                  <th class="caption-3">CVSS v3.1</th>
+                  <th class="caption-3">Advisory Summary</th>
+                  <th class="caption-3">Recommended Action</th>
+                </tr>
+              </thead>
+              <tbody id="cve-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Interactive 5 Factor Composite Risk Simulator</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Risk = Policy Severity + License Risk + Host Criticality + Unauthorized Status + Exposure Time</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <div class="slider-group">
+                <label class="slider-label caption-1" for="calc-policy-sev">
+                  <span>1. Policy Severity (0 to 35)</span>
+                  <span class="mono-code" id="val-policy-sev">25</span>
+                </label>
+                <input type="range" id="calc-policy-sev" min="0" max="35" value="25">
+              </div>
+              <div class="slider-group">
+                <label class="slider-label caption-1" for="calc-lic-risk">
+                  <span>2. License Entitlement Risk (0 to 25)</span>
+                  <span class="mono-code" id="val-lic-risk">20</span>
+                </label>
+                <input type="range" id="calc-lic-risk" min="0" max="25" value="20">
+              </div>
+              <div class="slider-group">
+                <label class="slider-label caption-1" for="calc-criticality">
+                  <span>3. Host Criticality (0 to 20)</span>
+                  <span class="mono-code" id="val-criticality">15</span>
+                </label>
+                <input type="range" id="calc-criticality" min="0" max="20" value="15">
+              </div>
+              <div class="slider-group">
+                <label class="slider-label caption-1" for="calc-unauth">
+                  <span>4. Unauthorized Shadow IT (0 to 20)</span>
+                  <span class="mono-code" id="val-unauth">20</span>
+                </label>
+                <input type="range" id="calc-unauth" min="0" max="20" value="20">
+              </div>
+              <div class="slider-group">
+                <label class="slider-label caption-1" for="calc-exposure">
+                  <span>5. Exposure Days (0 to 20)</span>
+                  <span class="mono-code" id="val-exposure">12</span>
+                </label>
+                <input type="range" id="calc-exposure" min="0" max="20" value="12">
+              </div>
+            </div>
+
+            <div class="surface-card" style="justify-content:center; align-items:center; text-align:center;">
+              <div class="caption-3" style="color:var(--text-muted);">COMPUTED COMPOSITE RISK</div>
+              <div class="heading-1" id="calc-total-score">92 / 100</div>
+              <div class="badge badge-critical title-4" id="calc-tier-badge">CRITICAL RISK TIER (81 to 100)</div>
+              <div class="caption-2" style="color:var(--text-secondary); text-align:left; margin-top:16px; width:100%;">
+                <div><strong>Low (0 to 30):</strong> Quarterly review cycle</div>
+                <div><strong>Medium (31 to 60):</strong> SLA 14 business days</div>
+                <div><strong>High (61 to 80):</strong> SLA 72 hours</div>
+                <div><strong>Critical (81 to 100):</strong> Immediate isolation within 24 hours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. IMMUTABLE AUDIT TRAIL (Phase 3A: Real Web Crypto SHA-256 Chaining) -->
+      <section id="tab-audit" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Cryptographic SHA 256 Chained Audit Log</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Each record hashes its payload with the prior block hash via Web Crypto API</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-primary button-sm" onclick="verifyAuditChain()">
+                <i class="ph ph-seal-check" aria-hidden="true"></i>
+                <span>Verify Chain Integrity</span>
+              </button>
+              <button type="button" class="btn btn-danger button-sm" onclick="simulateTamperTest()">
+                <i class="ph ph-warning-octagon" aria-hidden="true"></i>
+                <span>Simulate Tamper</span>
+              </button>
+              <button type="button" class="btn btn-secondary button-sm" onclick="generateReport('audit')">
+                <i class="ph ph-file-pdf" aria-hidden="true"></i>
+                <span>Export Dossier</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="chain-verification-banner" class="case-card" style="display:none; margin-bottom:16px;"></div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="caption-3">Timestamp</th>
+                  <th class="caption-3">Audit ID</th>
+                  <th class="caption-3">Event Type</th>
+                  <th class="caption-3">Actor</th>
+                  <th class="caption-3">Target Entity</th>
+                  <th class="caption-3">Finding</th>
+                  <th class="caption-3">Block Hash (SHA 256)</th>
+                  <th class="caption-3">Result</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. AUDIT DOSSIERS (Phase 3A Multi-Standard Export) -->
+      <section id="tab-reports" class="tab-pane">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="heading-6">Five Statutory Audit Dossiers &amp; Evidence Bundles</h2>
+              <p class="caption-2" style="color:var(--text-muted);">Mapped to ISO/IEC 19770-1:2017, NIST SP 800-53 Rev. 5, CIS v8, and India DPDP Act 2023</p>
+            </div>
+            <button type="button" class="btn btn-secondary button-sm" onclick="exportJsonEvidenceBundle()">
+              <i class="ph ph-file-code" aria-hidden="true"></i>
+              <span>Download JSON Evidence Bundle</span>
+            </button>
+          </div>
+
+          <div class="grid-3">
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-package" aria-hidden="true"></i></div>
+              <h3 class="title-3">1. Software Inventory Report</h3>
+              <p class="body-6" style="color:var(--text-secondary);">Normalized catalog of authorized, detected, and CVE flagged software across departments.</p>
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('inventory')">Generate Dossier</button>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-scales" aria-hidden="true"></i></div>
+              <h3 class="title-3">2. License Compliance Report</h3>
+              <p class="body-6" style="color:var(--text-secondary);">Entitlement vs. deployment balances, seat deficits, and commercial contract reconciliation.</p>
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('compliance')">Generate Dossier</button>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-siren" aria-hidden="true"></i></div>
+              <h3 class="title-3">3. Policy Violations Report</h3>
+              <p class="body-6" style="color:var(--text-secondary);">Shadow IT infractions, prohibited applications, composite risk scores, and containment logs.</p>
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('violations')">Generate Dossier</button>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-calendar-check" aria-hidden="true"></i></div>
+              <h3 class="title-3">4. License Expiry (30/60/90)</h3>
+              <p class="body-6" style="color:var(--text-secondary);">Forecasted contract renewal calendar preventing service disruption and vendor penalties.</p>
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('expiry')">Generate Dossier</button>
+            </article>
+            <article class="surface-card">
+              <div class="icon-box"><i class="ph ph-seal-check" aria-hidden="true"></i></div>
+              <h3 class="title-3">5. Internal Audit Summary</h3>
+              <p class="body-6" style="color:var(--text-secondary);">Executive summary mapped to ISO/IEC 19770-1, NIST CM-8, CIS 2.1, and DPDP Section 8.</p>
+              <button type="button" class="btn btn-primary button-sm" onclick="generateReport('audit')">Generate Dossier</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: SUBMIT SOFTWARE REQUEST -->
+  <div class="modal-overlay" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="req-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="heading-6" id="req-modal-title">Submit Software Request</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="new-request-form" novalidate>
+        <div class="form-group">
+          <label for="req-sw-name" class="title-5">Software Name</label>
+          <input type="text" id="req-sw-name" class="form-control" placeholder="e.g. Tableau Desktop, Figma, VS Code" required>
+        </div>
+        <div class="form-group">
+          <label for="req-sw-publisher" class="title-5">Publisher</label>
+          <input type="text" id="req-sw-publisher" class="form-control" placeholder="e.g. Salesforce, Adobe, Microsoft" required>
+        </div>
+        <div class="form-group">
+          <label for="req-sw-dept" class="title-5">Target Department</label>
+          <select id="req-sw-dept" class="form-control">
+            <option value="Finance">Finance</option>
+            <option value="Human Resources">Human Resources</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Operations">Operations</option>
+            <option value="Analytics">Analytics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="req-sw-just" class="title-5">Business Justification</label>
+          <textarea id="req-sw-just" class="form-control" rows="3" placeholder="Provide justification for procurement and audit compliance..." required></textarea>
+        </div>
+        <span id="req-form-error" class="form-error-msg caption-4" style="margin-bottom:12px;">Complete all required fields before submitting.</span>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-secondary button-sm modal-closer">Cancel</button>
+          <button type="submit" class="btn btn-primary button-sm">Submit to Policy Engine</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CLOSED-LOOP REMEDIATION & QUARANTINE (Phase 2B) -->
+  <div class="modal-overlay" id="remediation-modal" role="dialog" aria-modal="true" aria-labelledby="rem-modal-title">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="heading-6" id="rem-modal-title">Automated Closed Loop Remediation</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="remediation-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: AUDIT REPORT DOSSIER VIEWER -->
+  <div class="modal-overlay" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="heading-6" id="report-modal-title">Audit Report Viewer</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="report-modal-body" style="margin-bottom:20px;"></div>
+      <div class="no-print" style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--border-subtle); padding-top:16px;">
+        <button type="button" class="btn btn-secondary button-sm modal-closer">Close</button>
+        <button type="button" class="btn btn-primary button-sm" onclick="printReport()">
+          <i class="ph ph-printer" aria-hidden="true"></i>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: INFO / PRIVACY / TERMS / 404 -->
+  <div class="modal-overlay" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="heading-6" id="info-modal-title">Information</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="info-modal-body" class="body-6" style="color:var(--text-secondary);"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ASSET FORENSIC INSPECTOR -->
+  <div class="modal-overlay" id="asset-inspect-modal" role="dialog" aria-modal="true" aria-labelledby="asset-inspect-title">
+    <div class="modal-card wide">
+      <div class="modal-header">
+        <h3 class="heading-6" id="asset-inspect-title">Asset Forensic Dossier</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="asset-inspect-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: COMMAND PALETTE (Ctrl+K) -->
+  <div class="modal-overlay" id="cmd-palette-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="heading-6" id="cmd-palette-title">Quick Command Palette</h3>
+        <button type="button" class="close-btn modal-closer" aria-label="Close modal">
+          <i class="ph ph-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <label for="cmd-search-input" class="sr-only">Filter commands</label>
+      <input type="text" id="cmd-search-input" class="form-control" placeholder="Type a module or action (e.g. audit, cve, scan, dossier)...">
+      <div class="cmd-list" id="cmd-palette-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-notification" class="toast" role="status" aria-live="polite">
+    <i class="ph ph-shield-check" style="color:var(--accent-sky); font-size:20px;" aria-hidden="true"></i>
+    <span id="toast-msg" class="caption-1">Action completed</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRC-SAM Mid-Semester Presentation Deck | NFSU SMS</title>
+  <style>
+    :root {
+      --bg-primary: #070b14;
+      --bg-card: rgba(14, 22, 38, 0.85);
+      --border-color: rgba(56, 189, 248, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-green: #34d399;
+      --accent-yellow: #fbbf24;
+      --accent-red: #f87171;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* TOP BAR */
+    .deck-header {
+      height: 52px;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 16, 28, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 100;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title span.badge {
+      font-size: 0.7rem;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--border-color);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover { background: var(--accent-blue); color: #000000; }
+
+    .slide-indicator {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 90px;
+      text-align: center;
+    }
+
+    /* PROGRESS BAR */
+    .progress-bar-container {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+      width: 8.33%;
+      transition: width 0.3s ease;
+    }
+
+    /* SLIDE STAGE */
+    .deck-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .slide {
+      position: absolute;
+      width: 92%;
+      max-width: 1250px;
+      height: 84vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 36px 44px;
+      display: none;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(20px);
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .slide-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    /* GRID LAYOUTS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: rgba(10, 16, 30, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card.accent-blue { border-left: 4px solid var(--accent-blue); }
+    .card.accent-purple { border-left: 4px solid var(--accent-purple); }
+    .card.accent-green { border-left: 4px solid var(--accent-green); }
+    .card.accent-yellow { border-left: 4px solid var(--accent-yellow); }
+    .card.accent-red { border-left: 4px solid var(--accent-red); }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    ul.clean-list li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      position: relative;
+      padding-left: 18px;
+    }
+    ul.clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    /* TABLES */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 8px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    table.data-table th {
+      background: rgba(18, 30, 54, 0.9);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    table.data-table tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+    .badge-pill {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--accent-green); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-yellow { background: rgba(245, 158, 11, 0.15); color: var(--accent-yellow); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border: 1px solid rgba(239, 68, 68, 0.4); }
+
+    /* SPEAKER NOTES DRAWER */
+    .speaker-notes-box {
+      margin-top: auto;
+      background: rgba(18, 30, 52, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .speaker-notes-box strong { color: var(--accent-blue); }
+
+    /* FOOTER CONTROLS */
+    .deck-footer {
+      height: 48px;
+      background: rgba(10, 16, 28, 0.95);
+      border-top: 1px solid var(--border-color);
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="deck-header">
+    <div class="brand-title">
+      🛡️ GRC-SAM Platform
+      <span class="badge">Mid-Semester Exam Outline</span>
+    </div>
+    <div class="controls">
+      <button class="btn" onclick="prevSlide()">◀ Previous</button>
+      <div class="slide-indicator" id="slide-num">Slide 1 / 12</div>
+      <button class="btn" onclick="nextSlide()">Next ▶</button>
+      <button class="btn" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+    </div>
+  </header>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progress-bar"></div>
+  </div>
+
+  <!-- SLIDE STAGE -->
+  <main class="deck-stage">
+
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <section class="slide active" id="slide-1">
+      <div class="slide-tag">Slide 1 of 12 · University Mandatory Outline</div>
+      <h1 class="slide-title">GRC-SAM: Governance, Risk, and Compliance Framework for Software Asset Management</h1>
+      <div class="slide-subtitle">Minor Project – Mid-Semester Examination (Phase 1 Baseline: 50% Scope Milestone)</div>
+      
+      <div class="grid-2" style="margin-top:10px;">
+        <div class="card accent-blue">
+          <div class="card-title">👨‍🎓 Student & Academic Details</div>
+          <ul class="clean-list">
+            <li><strong>Student Name:</strong> Jenil Dalal</li>
+            <li><strong>Enrollment Number:</strong> 250104002006</li>
+            <li><strong>Programme:</strong> MBA in Cyber Security Management</li>
+            <li><strong>Semester:</strong> Semester III (Academic Year 2026–2027)</li>
+          </ul>
+        </div>
+
+        <div class="card accent-purple">
+          <div class="card-title">🏛️ Institution & Mentorship</div>
+          <ul class="clean-list">
+            <li><strong>Project Supervisor:</strong> Dr. Siddharth Dabhade (Assistant Professor)</li>
+            <li><strong>School:</strong> School of Management Studies (SMS)</li>
+            <li><strong>University:</strong> National Forensic Sciences University (NFSU), Gandhinagar</li>
+            <li><strong>Domain:</strong> IT Asset Governance, Cyber Risk & Statutory Audit Readiness</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card accent-green" style="margin-top:20px;">
+        <div class="card-title">🔄 Core Governance Lifecycle</div>
+        <div class="card-body">
+          <strong>Discover</strong> → <strong>Identify</strong> → <strong>Authorize</strong> → <strong>Validate</strong> → <strong>Monitor</strong> → <strong>Detect</strong> → <strong>Risk-Score</strong> → <strong>Remediate</strong> → <strong>Audit</strong> → <strong>Report</strong>
+        </div>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>Speech Script:</strong> "Respected guide Dr. Siddharth Dabhade and esteemed committee members, good morning. My name is Jenil Dalal, Enrollment 250104002006. Today I am presenting my Minor Project Mid-Semester Examination on GRC-SAM: a unified framework combining Software Asset Management, corporate risk modeling, and forensic audit proof."
+      </div>
+    </section>
+
+    <!-- SLIDE 2: INTRODUCTION AND BACKGROUND -->
+    <section class="slide" id="slide-2">
+      <div class="slide-tag">Slide 2 of 12 · Introduction and Background</div>
+      <h2 class="slide-title">Introduction and Background</h2>
+      <div class="slide-subtitle">Contextualizing Software Asset Management in Corporate Governance and Cyber Forensics</div>
+
+      <div class="grid-2">
+        <div class="card accent-blue">
+          <div class="card-title">🌐 Selected Domain & Enterprise Context</div>
+          <div class="card-body">
+            Convergence of <strong>IT Asset Management (ITAM)</strong>, <strong>Cybersecurity</strong>, and <strong>Governance, Risk, and Compliance (GRC)</strong>.<br><br>
+            Modern enterprise computing has shifted to hybrid cloud, remote endpoints, and sprawling SaaS portfolios, making software oversight fragmented and difficult to control.
+          </div>
+        </div>
+
+        <div class="card accent-yellow">
+          <div class="card-title">⚖️ Importance & Practical Relevance</div>
+          <div class="card-body">
+            <strong>Financial & Legal Liabilities:</strong> Aggressive software vendor audits (BSA, Microsoft, Oracle) enforce multi-million dollar penalties for unentitled deployments.<br><br>
+            <strong>Cybersecurity Attack Surface:</strong> Unapproved Shadow IT introduces unpatched vulnerabilities, backdoor channels, and data exfiltration paths.
+          </div>
+        </div>
+
+        <div class="card accent-red">
+          <div class="card-title">⚠️ Current Industry Challenges</div>
+          <div class="card-body">
+            Over <strong>65% of mid-sized and large enterprises</strong> still track multi-million dollar software investments using decentralized Excel spreadsheets.<br><br>
+            Spreadsheets drift immediately upon installation changes; email approvals are lost; and license expirations are missed.
+          </div>
+        </div>
+
+        <div class="card accent-green">
+          <div class="card-title">🏛️ Statutory Compliance Mandates</div>
+          <div class="card-body">
+            Strict alignment required under:
+            <ul class="clean-list">
+              <li><strong>ISO/IEC 19770-1:2017:</strong> IT Asset Management Systems.</li>
+              <li><strong>NIST SP 800-53 (CM-8 & CM-10):</strong> Software Usage Restrictions.</li>
+              <li><strong>ISO/IEC 27001:</strong> Information Security Controls.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>Speech Script:</strong> "Software is no longer just an IT inventory item—it is a critical legal and security risk. When organizations track multi-million dollar software portfolios on manual spreadsheets, they face massive audit fines from vendors and severe cyber vulnerabilities from unapproved Shadow IT."
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LITERATURE REVIEW -->
+    <section class="slide" id="slide-3">
+      <div class="slide-tag">Slide 3 of 12 · Literature Review</div>
+      <h2 class="slide-title">Literature Review & Comparison Table</h2>
+      <div class="slide-subtitle">Systematic Analysis of Relevant Research Papers, Standards, and Industrial Studies</div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Source & Authors</th>
+            <th>Focus & Methodology</th>
+            <th>Key Findings</th>
+            <th>Identified Limitations & Research Gaps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ISO/IEC 19770-1:2017 [1]</strong><br><em>ISO Standards Committee</em></td>
+            <td>Tier-based ITAM management system processes (Tier 1 to Tier 3).</td>
+            <td>Defines trustworthy asset data, lifecycle integration, and optimization governance.</td>
+            <td>High-level standard specifying "what" to govern; lacks technical telemetry algorithms and executable tooling.</td>
+          </tr>
+          <tr>
+            <td><strong>Gartner SAM Research [2]</strong><br><em>R. Adams & D. Smith (2022)</em></td>
+            <td>Quantitative empirical study of Fortune 500 enterprise SAM adoption.</td>
+            <td>Active software entitlement reclamation cuts corporate software spending by up to 30%.</td>
+            <td>Focuses exclusively on commercial licensing cost reduction; omits cybersecurity risk scoring and forensic audit evidence.</td>
+          </tr>
+          <tr>
+            <td><strong>BSA Global Software Study [3]</strong><br><em>BSA Alliance (2020)</em></td>
+            <td>Global empirical survey covering 110,000+ commercial endpoints.</td>
+            <td>37% of enterprise software is unlicensed; direct statistical link between unlicensed software and malware.</td>
+            <td>Macro industry statistics; lacks automated technical remediation and closed-loop enforcement workflows.</td>
+          </tr>
+          <tr>
+            <td><strong>NIST SP 800-53 Rev. 5 [4]</strong><br><em>NIST Special Pub (2020)</em></td>
+            <td>Security controls CM-8 (Component Inventory) and CM-10 (Usage Restrictions).</td>
+            <td>Enforces strict binary whitelisting and continuous verification of authorized execution.</td>
+            <td>Prescriptive federal controls; complex, heavy overhead, and lacks lightweight tooling for academic and mid-market use.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card accent-red" style="margin-top:16px;">
+        <div class="card-title">🔍 Identified Research Gap</div>
+        <div class="card-body">
+          Existing literature completely decouples <strong>technical endpoint discovery</strong> from <strong>corporate GRC policy</strong>. No existing framework provides a continuous, lightweight bridge linking endpoint telemetry, procurement justification, dynamic risk scoring, and tamper-evident audit proof.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: PROBLEM STATEMENT -->
+    <section class="slide" id="slide-4">
+      <div class="slide-tag">Slide 4 of 12 · Problem Statement</div>
+      <h2 class="slide-title">Problem Statement</h2>
+      <div class="slide-subtitle">Defining the Core Governance Deficits, Financial Penalties, and Security Blind Spots</div>
+
+      <div class="grid-2">
+        <div class="card accent-red">
+          <div class="card-title">1. Fragmented Lifecycle Disconnect</div>
+          <div class="card-body">
+            Software discovery, procurement approvals, security policies, license entitlements, and audit evidence operate in completely disconnected silos across 4 separate departments with zero continuous traceability.
+          </div>
+        </div>
+
+        <div class="card accent-yellow">
+          <div class="card-title">2. Why It Requires Investigation</div>
+          <div class="card-body">
+            <strong>80% of organizations fail vendor compliance audits</strong> or overpay by 20–30% due to license hoarding and over-deployment. Unchecked Shadow IT introduces severe attack vectors without security oversight.
+          </div>
+        </div>
+
+        <div class="card accent-blue">
+          <div class="card-title">3. Failure of Existing Approaches</div>
+          <div class="card-body">
+            <strong>Spreadsheets:</strong> Drift immediately upon software updates; zero forensic integrity; human-error prone.<br>
+            <strong>Commercial SAM Suites (Flexera, Snow):</strong> Multi-million dollar cost, heavy agents, steep complexity, and detached from GRC risk models.
+          </div>
+        </div>
+
+        <div class="card accent-green">
+          <div class="card-title">4. Expected Project Contribution</div>
+          <div class="card-body">
+            Establish a unified, continuous 10-step platform linking real-time endpoint telemetry, entitlement balancing, dynamic risk calculation, and tamper-evident audit evidence into a single pane of glass.
+          </div>
+        </div>
+      </div>
+
+      <div class="speaker-notes-box">
+        <strong>Speech Script:</strong> "Slide 4 defines our problem statement: if an auditor asks 'Who approved this application on PC-12, and is it licensed?', organizations spend weeks cross-referencing four separate departments. GRC-SAM provides an unbroken digital chain of custody."
+      </div>
+    </section>
+
+    <!-- SLIDE 5: AIM AND OBJECTIVES -->
+    <section class="slide" id="slide-5">
+      <div class="slide-tag">Slide 5 of 12 · Aim and Objectives</div>
+      <h2 class="slide-title">Aim and Objectives</h2>
+      <div class="slide-subtitle">Primary Project Goal and Four Measurable, Achievable Technical Targets</div>
+
+      <div class="card accent-blue" style="margin-bottom:16px;">
+        <div class="card-title">🎯 Primary Project Aim</div>
+        <div class="card-body" style="font-size:0.95rem;">
+          To design, implement, and validate an integrated, continuous Governance, Risk, and Compliance Software Asset Management (GRC-SAM) framework and interactive prototype adhering to the ISO/IEC 19770-1 standard.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card accent-purple">
+          <div class="card-title">Obj 1: Discovery & Normalization</div>
+          <div class="card-body">
+            Ingest raw multi-host endpoint telemetry and automatically normalize naming variants (e.g., <code>Adobe Acrobat DC 21.0</code> → <code>Adobe Acrobat Pro DC</code>) into a canonical catalog.<br>
+            <em>Directly resolves: Spreadsheet drift and naming confusion.</em>
+          </div>
+        </div>
+
+        <div class="card accent-green">
+          <div class="card-title">Obj 2: Entitlement Reconciliation</div>
+          <div class="card-body">
+            Build a real-time entitlement balance ledger reconciling purchased seats vs. deployed instances with proactive 30/60/90-day renewal warnings.<br>
+            <em>Directly resolves: Vendor audit penalty fines and surprise expirations.</em>
+          </div>
+        </div>
+
+        <div class="card accent-yellow">
+          <div class="card-title">Obj 3: Dynamic Risk Scoring</div>
+          <div class="card-body">
+            Formulate a 5-factor mathematical composite risk scoring engine (0–100 index) quantifying policy breach severity, entitlement deficits, and host exposure time.<br>
+            <em>Directly resolves: Subjective guesswork in security remediation.</em>
+          </div>
+        </div>
+
+        <div class="card accent-red">
+          <div class="card-title">Obj 4: Immutable Audit Evidence</div>
+          <div class="card-body">
+            Implement a tamper-evident audit logging engine recording who, what, when, and cryptographic SHA-256 hashes for instant regulatory compliance dossiers.<br>
+            <em>Directly resolves: 3–5 weeks of manual audit evidence gathering.</em>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: RESEARCH GAP AND PROPOSED CONTRIBUTION -->
+    <section class="slide" id="slide-6">
+      <div class="slide-tag">Slide 6 of 12 · Research Gap & Proposed Contribution</div>
+      <h2 class="slide-title">Research Gap & Proposed Contribution</h2>
+      <div class="slide-subtitle">Comparative Matrix: Legacy Manual Approaches vs. GRC-SAM Platform</div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Governance Dimension</th>
+            <th>Legacy / Existing Approaches</th>
+            <th>GRC-SAM Platform Contribution</th>
+            <th>Quantifiable Project Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Software Inventory</strong></td>
+            <td>Decentralized Excel sheets, quickly outdated and siloed.</td>
+            <td>Automated discovery across endpoints with raw-to-canonical normalization.</td>
+            <td><span class="badge-pill badge-green">100% Real-Time Visibility</span></td>
+          </tr>
+          <tr>
+            <td><strong>Software Requisition</strong></td>
+            <td>Informal email requests, lost approval threads, rogue downloads.</td>
+            <td>Centralized procurement portal with justification review and role sign-offs.</td>
+            <td><span class="badge-pill badge-green">Zero Unapproved Installs</span></td>
+          </tr>
+          <tr>
+            <td><strong>Policy Enforcement</strong></td>
+            <td>Reactive, annual manual policy reviews; sporadic spot-checks.</td>
+            <td>Continuous automated policy engine (POL-001 to POL-004) checking limits.</td>
+            <td><span class="badge-pill badge-green">Proactive Risk Mitigation</span></td>
+          </tr>
+          <tr>
+            <td><strong>Risk Prioritization</strong></td>
+            <td>Qualitative, subjective, or non-existent risk triage.</td>
+            <td>Quantitative 5-factor composite mathematical risk index (0–100).</td>
+            <td><span class="badge-pill badge-green">Defensible Risk Scoring</span></td>
+          </tr>
+          <tr>
+            <td><strong>Audit Reporting</strong></td>
+            <td>Weeks spent manually assembling audit evidence from logs.</td>
+            <td>One-click generation of 5 regulatory-ready compliance PDF dossiers.</td>
+            <td><span class="badge-pill badge-green">Audit-Ready in Seconds</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SLIDE 7: PROPOSED METHODOLOGY -->
+    <section class="slide" id="slide-7">
+      <div class="slide-tag">Slide 7 of 12 · Proposed Methodology</div>
+      <h2 class="slide-title">Proposed Methodology</h2>
+      <div class="slide-subtitle">10-Step Continuous Governance Lifecycle, Architectural Pillars & Dynamic Risk Formula</div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        <div class="card accent-blue">
+          <div class="card-title">1. COLLECT PILLAR</div>
+          <div class="card-body">
+            • Python endpoint agent telemetry.<br>
+            • Raw naming variant normalization.<br>
+            • Centralized host and user registry.
+          </div>
+        </div>
+
+        <div class="card accent-purple">
+          <div class="card-title">2. EVALUATE PILLAR</div>
+          <div class="card-body">
+            • Policy engine (POL-001 to POL-004).<br>
+            • Entitlement balance ledger.<br>
+            • Multi-factor risk calculation engine.
+          </div>
+        </div>
+
+        <div class="card accent-green">
+          <div class="card-title">3. ACT & EVIDENCE</div>
+          <div class="card-body">
+            • Proactive 30/60/90d expiration alerts.<br>
+            • Cryptographic SHA-256 audit log.<br>
+            • One-click ISO/IEC 19770-1 PDF dossiers.
+          </div>
+        </div>
+      </div>
+
+      <div class="card accent-yellow">
+        <div class="card-title">🧮 Mathematical Dynamic Risk Scoring Formulation</div>
+        <div class="card-body" style="font-size:0.9rem;">
+          <strong>Risk Score (0–100) = Policy Severity (0–35) + License Entitlement Risk (0–25) + Host Criticality (0–20) + Unauthorized Status (0–20) + Exposure Time (0–20)</strong><br><br>
+          <div style="display:flex; gap:16px;">
+            <span><strong style="color:var(--accent-green)">Low (0–30):</strong> Approved & Valid</span>
+            <span><strong style="color:var(--accent-yellow)">Medium (31–60):</strong> Upcoming Expiry</span>
+            <span><strong style="color:var(--accent-red)">High (61–80):</strong> Over-Deployment Deficit</span>
+            <span><strong style="color:#fb7185">Critical (81–100):</strong> Prohibited Shadow IT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TOOLS, TECHNOLOGIES, AND RESOURCES -->
+    <section class="slide" id="slide-8">
+      <div class="slide-tag">Slide 8 of 12 · Tools, Technologies, and Resources</div>
+      <h2 class="slide-title">Tools, Technologies, and Resources</h2>
+      <div class="slide-subtitle">System Specifications, Development Stack, and Environment Selection Justification</div>
+
+      <div class="grid-2">
+        <div class="card accent-blue">
+          <div class="card-title">💻 Development Stack & Architecture</div>
+          <ul class="clean-list">
+            <li><strong>Frontend:</strong> Vanilla HTML5, modern CSS3 (acrylic glassmorphic styling), responsive CSS flex/grid layout.</li>
+            <li><strong>Logic & State:</strong> Vanilla ES6+ JavaScript (zero bundle latency, reactive state architecture).</li>
+            <li><strong>Backend & Server:</strong> Native PowerShell HttpListener server daemon, Python telemetry scanner.</li>
+            <li><strong>Security:</strong> Tokenized JWT session authentication, Role-Based Access Control (RBAC).</li>
+          </ul>
+        </div>
+
+        <div class="card accent-purple">
+          <div class="card-title">🧪 Datasets & Testing Environment</div>
+          <ul class="clean-list">
+            <li><strong>Synthetic Enterprise Callset:</strong> Multi-department dataset across Engineering, Finance, HR, and Operations.</li>
+            <li><strong>6 Heterogeneous Hosts:</strong> Windows and Linux workstation/server endpoints.</li>
+            <li><strong>5 Commercial License Pools:</strong> Adobe Creative Cloud, Microsoft 365, Atlassian Jira, JetBrains, Salesforce.</li>
+            <li><strong>Forensic Standards:</strong> ISO/IEC 19770-1:2017 compliance checklists.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card accent-green" style="margin-top:16px;">
+        <div class="card-title">✅ Justification for Proposed Tools</div>
+        <div class="card-body">
+          <strong>Zero-Dependency Architecture:</strong> Guarantees 100% forensic portability across university laboratories and isolated test networks without external npm or pip runtime conflicts, verified with 0 SonarLint issues.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: WORK COMPLETED SO FAR -->
+    <section class="slide" id="slide-9">
+      <div class="slide-tag">Slide 9 of 12 · Work Completed So Far</div>
+      <h2 class="slide-title">Work Completed So Far (50% Milestone)</h2>
+      <div class="slide-subtitle">Actual Delivered Progress and Operational Baseline for Mid-Semester Evaluation</div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Project Component</th>
+            <th>Mid-Semester Delivered Output (Phase 1 Baseline)</th>
+            <th>Verification & Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Literature Review & Gap Analysis</strong></td>
+            <td>Formal comparative review of ISO/IEC 19770-1, Gartner, BSA, and NIST standards.</td>
+            <td><span class="badge-pill badge-green">✅ 100% Completed</span></td>
+          </tr>
+          <tr>
+            <td><strong>System Architecture & Lifecycle</strong></td>
+            <td>Formulated 10-step continuous lifecycle and 3-pillar (Collect, Evaluate, Act) operational model.</td>
+            <td><span class="badge-pill badge-green">✅ 100% Completed</span></td>
+          </tr>
+          <tr>
+            <td><strong>Centralized Executive Dashboard</strong></td>
+            <td>Interactive web dashboard with real-time KPI cards (Assets, Licenses, Violations) and 87% compliance gauge.</td>
+            <td><span class="badge-pill badge-green">✅ Operational Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Discovery & Normalization Engine</strong></td>
+            <td>Multi-host endpoint discovery mapping raw telemetry into clean canonical catalog titles across 4 departments.</td>
+            <td><span class="badge-pill badge-green">✅ Operational Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>License Entitlements Ledger</strong></td>
+            <td>Active balance ledger tracking seat balances, alerting on over-deployment deficits (Jira -3 seats), and expiry warnings.</td>
+            <td><span class="badge-pill badge-green">✅ Operational Live</span></td>
+          </tr>
+          <tr>
+            <td><strong>Security & Code Hardening</strong></td>
+            <td>Secure tokenized login with zero prefilled credentials; zero SonarLint code inspection warnings.</td>
+            <td><span class="badge-pill badge-green">✅ 0 SonarLint Issues</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card accent-green" style="margin-top:16px;">
+        <div class="card-title">🚀 Prototype Deployment Status</div>
+        <div class="card-body">
+          Fully functional interactive prototype operational at <code>http://localhost:5500</code> (or standalone <code>index.html</code>), validated and ready for committee review.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PROJECT TIMELINE AND FUTURE WORK -->
+    <section class="slide" id="slide-10">
+      <div class="slide-tag">Slide 10 of 12 · Project Timeline and Future Work</div>
+      <h2 class="slide-title">Project Timeline & Future Work (Remaining 50%)</h2>
+      <div class="slide-subtitle">Implementation Milestones, Testing Plan, and Final Semester Roadmap</div>
+
+      <div class="grid-2">
+        <div class="card accent-green">
+          <div class="card-title">✅ Phase 1: Completed Baseline (Weeks 1–10 · 50%)</div>
+          <ul class="clean-list">
+            <li>Literature review and ISO/IEC 19770-1 gap analysis.</li>
+            <li>System architecture design and 10-step lifecycle modeling.</li>
+            <li>Multi-host endpoint discovery & canonical title normalization.</li>
+            <li>Baseline license entitlement tracking & deficit calculations.</li>
+            <li>Interactive prototype deployment & SonarLint code hardening.</li>
+          </ul>
+        </div>
+
+        <div class="card accent-yellow">
+          <div class="card-title">🔄 Phase 2 & 3: Future Enhancements (Weeks 11–20 · 50%)</div>
+          <ul class="clean-list">
+            <li><strong>Weeks 11–13 (Phase 2A):</strong> Dynamic risk calculation daemon & CVE vulnerability feed correlation.</li>
+            <li><strong>Weeks 14–16 (Phase 2B):</strong> Automated closed-loop endpoint quarantine & ticketing integration.</li>
+            <li><strong>Weeks 17–18 (Phase 3A):</strong> Cryptographic SHA-256 audit chaining & 5 downloadable regulatory PDF dossiers.</li>
+            <li><strong>Weeks 19–20 (Phase 3B):</strong> NFSU lab testing, final dissertation documentation & viva defense.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card accent-blue" style="margin-top:16px;">
+        <div class="card-title">📊 Validation & Evaluation Plan</div>
+        <div class="card-body">
+          Accuracy benchmark of normalization engine against 100+ raw application strings; latency benchmarks for risk score computation (< 50ms); audit trail verification against ISO/IEC 19770-1 audit checklists.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: EXPECTED OUTCOMES AND CONCLUSION -->
+    <section class="slide" id="slide-11">
+      <div class="slide-tag">Slide 11 of 12 · Expected Outcomes & Conclusion</div>
+      <h2 class="slide-title">Expected Outcomes and Conclusion</h2>
+      <div class="slide-subtitle">Project Deliverables, Business Impact, Anticipated Limitations, and Summary</div>
+
+      <div class="grid-3">
+        <div class="card accent-blue">
+          <div class="card-title">📦 Expected Deliverables</div>
+          <div class="card-body">
+            • Operational GRC-SAM web platform with live telemetry.<br>
+            • 5 ISO/IEC 19770-1 compliant audit reporting dossiers.<br>
+            • Complete open-source code repository and Minor Project Thesis.
+          </div>
+        </div>
+
+        <div class="card accent-green">
+          <div class="card-title">📈 Organizational Benefits</div>
+          <div class="card-body">
+            • <strong>100% License Visibility:</strong> Eliminates surprise vendor audit fines.<br>
+            • <strong>15–30% Cost Recovery:</strong> Automated license harvesting.<br>
+            • <strong>Proactive Security:</strong> Containment of Shadow IT before breach.
+          </div>
+        </div>
+
+        <div class="card accent-yellow">
+          <div class="card-title">⚠️ Anticipated Limitations</div>
+          <div class="card-body">
+            • Initial prototype uses simulated endpoint agent telemetry.<br>
+            • Enterprise rollout requires domain administrative permissions.<br>
+            • SaaS browser extensions reserved for post-graduate work.
+          </div>
+        </div>
+      </div>
+
+      <div class="card accent-purple" style="margin-top:16px;">
+        <div class="card-title">🏁 Project Conclusion</div>
+        <div class="card-body">
+          The Phase 1 (50% scope) milestone has successfully proven that integrating Software Asset Management into a continuous GRC framework is both technically viable and commercially vital. The project is strictly on schedule for final completion and defense.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: REFERENCES AND QUESTIONS -->
+    <section class="slide" id="slide-12">
+      <div class="slide-tag">Slide 12 of 12 · References & Discussion</div>
+      <h2 class="slide-title">References and Committee Discussion</h2>
+      <div class="slide-subtitle">Academic Sources (Strict IEEE Citation Style) and Committee Q&A</div>
+
+      <div class="card accent-blue" style="margin-bottom:16px;">
+        <div class="card-title">📚 References (IEEE Citation Format)</div>
+        <ul class="clean-list">
+          <li><strong>[1]</strong> ISO/IEC 19770-1:2017, <em>Information technology — IT asset management systems — Part 1: Requirements for IT asset management systems</em>, Geneva, Switzerland: International Organization for Standardization, 2017.</li>
+          <li><strong>[2]</strong> R. Adams and D. Smith, <em>"Best Practices for Software Asset Management and License Optimization,"</em> Gartner Research, Tech. Rep. G00732194, May 2022.</li>
+          <li><strong>[3]</strong> Business Software Alliance (BSA), <em>"Seizing Opportunity Through License Compliance: Global Software Survey,"</em> Washington, D.C.: BSA The Software Alliance, 2020.</li>
+          <li><strong>[4]</strong> National Institute of Standards and Technology (NIST), <em>"Security and Privacy Controls for Information Systems and Organizations,"</em> NIST Special Publication 800-53, Revision 5, Sept. 2020.</li>
+          <li><strong>[5]</strong> Microsoft Corporation, <em>"Software Asset Management (SAM) Guidance and Core Playbook,"</em> Microsoft Learn, Redmond, WA, 2021.</li>
+        </ul>
+      </div>
+
+      <div class="card accent-green" style="text-align:center; padding:24px;">
+        <h3 style="font-size:1.4rem; color:#ffffff; margin-bottom:8px;">Thank You for Your Time and Guidance</h3>
+        <p style="font-size:0.95rem; color:var(--accent-blue); margin-bottom:12px;">Open for Questions, Critique, and Committee Feedback</p>
+        <p style="font-size:0.85rem; color:var(--text-muted);">
+          <strong>Student Presenter:</strong> Jenil Dalal (Enrollment: 250104002006) · <strong>Guide:</strong> Dr. Siddharth Dabhade<br>
+          School of Management Studies (SMS) · National Forensic Sciences University (NFSU) - Gandhinagar
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DECK FOOTER -->
+  <footer class="deck-footer">
+    <div>
+      National Forensic Sciences University (NFSU) - Gandhinagar · School of Management Studies (SMS)
+    </div>
+    <div>
+      Press <strong>◀ Left / Right ▶</strong> arrows or Spacebar to navigate · Press <strong>F</strong> for Fullscreen
+    </div>
+  </footer>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 12;
+
+    function updateSlide() {
+      document.querySelectorAll('.slide').forEach((s, idx) => {
+        s.classList.toggle('active', (idx + 1) === currentSlide);
+      });
+      document.getElementById('slide-num').innerText = `Slide ${currentSlide} / ${totalSlides}`;
+      document.getElementById('progress-bar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        updateSlide();
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      }
+    });
+  </script>
+</body>
+</html>

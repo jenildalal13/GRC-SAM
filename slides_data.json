@@ -1,0 +1,156 @@
+{
+  "slide1": {
+    "shapes": [
+      { "id": 2, "text": "GRC-SAM: Software Asset Management Framework" },
+      { "id": 3, "text": "Minor Project - Mid-Semester Examination (Phase 1 Baseline)\nStudent: Jenil Dalal | Enrollment: 250104002006\nProgramme: MBA in Cyber Security Management (Semester III)\nGuide: Dr. Siddharth Dabhade, Assistant Professor\nSchool of Management Studies (SMS), NFSU - Gandhinagar | AY 2026-2027" },
+      { "id": 7, "text": "Continuous Governance: Discover · Authorize · Validate · Monitor · Audit" }
+    ]
+  },
+  "slide2": {
+    "shapes": [
+      { "id": 2, "text": "Introduction and Background" },
+      { "id": 3, "text": "Contextualizing Software Asset Management in Corporate Governance and Cyber Forensics" },
+      { "id": 5, "text": "Domain Context" },
+      { "id": 7, "text": "ITAM & GRC" },
+      { "id": 9, "text": "Cyber Risk" },
+      { "id": 11, "text": "Audit Deficit" },
+      { "id": 13, "text": "Shadow IT" },
+      { "id": 15, "text": "Forensics" },
+      { "id": 17, "text": "Domain & Enterprise Context" },
+      { "id": 18, "text": "Intersection of IT Asset Management (ITAM), Cybersecurity, and Corporate GRC. Rapid cloud and endpoint sprawl makes tracking software licenses and authorizations increasingly complex." },
+      { "id": 20, "text": "Importance & Relevance" },
+      { "id": 21, "text": "Software vendor audits impose severe financial penalties. Unapproved Shadow IT introduces attack vectors, malware risks, and data leakage across enterprise hosts." },
+      { "id": 23, "text": "Current Industry Challenges" },
+      { "id": 24, "text": "Over 65% of enterprises rely on stale spreadsheets. Disconnected inventory, invoices, and email approvals delay statutory audit preparation from seconds to weeks." }
+    ]
+  },
+  "slide3": {
+    "shapes": [
+      { "id": 2, "text": "Literature Review" },
+      { "id": 4, "text": "ISO/IEC 19770-1:2017 [1]" },
+      { "id": 6, "text": "Tiered ITAM framework; lacks real-time telemetry." },
+      { "id": 8, "text": "Gartner Research (2022) [2]" },
+      { "id": 10, "text": "Proves 30% savings via SAM; omits forensic risk." },
+      { "id": 12, "text": "BSA Global Study (2020) [3]" },
+      { "id": 14, "text": "37% unlicensed software globally; links to malware." },
+      { "id": 16, "text": "NIST SP 800-53 (CM-8,10) [4]" },
+      { "id": 18, "text": "Component inventory and restrictions; complex tooling." },
+      { "id": 20, "text": "CRITICAL RESEARCH GAP" },
+      { "id": 21, "text": "Existing research separates technical inventory from GRC risk. No existing framework provides a continuous, lightweight bridge linking endpoint telemetry, business procurement, dynamic risk scoring, and tamper-evident audit evidence." }
+    ]
+  },
+  "slide4": {
+    "shapes": [
+      { "id": 2, "text": "Problem Statement" },
+      { "id": 4, "text": "Fragmented Data" },
+      { "id": 7, "text": "Audit Penalties" },
+      { "id": 10, "text": "Shadow IT" },
+      { "id": 13, "text": "Excel Drift" },
+      { "id": 16, "text": "Legacy Cost" },
+      { "id": 19, "text": "No Risk Index" },
+      { "id": 22, "text": "Weak Evidence" },
+      { "id": 25, "text": "Slow Triage" },
+      { "id": 28, "text": "Non-Compliant" },
+      { "id": 31, "text": "Unified GRC" },
+      { "id": 33, "text": "Core Problem: Uncoupled software lifecycle where discovery, procurement, policies, and audit operate in disconnected silos. 80% of firms face audit penalties or Shadow IT risks. GRC-SAM unifies the entire lifecycle with continuous evidence." }
+    ]
+  },
+  "slide5": {
+    "shapes": [
+      { "id": 2, "text": "Aim and Objectives" },
+      { "id": 4, "text": "PRIMARY AIM" },
+      { "id": 6, "text": "To design, develop, and validate an integrated, continuous Governance, Risk, and Compliance Software Asset Management (GRC-SAM) framework and interactive prototype adhering to ISO/IEC 19770-1." },
+      { "id": 8, "text": "Core Standard: ISO/IEC 19770-1:2017 IT Asset Management Systems" },
+      { "id": 10, "text": "FOUR SPECIFIC OBJECTIVES" },
+      { "id": 12, "text": "Obj 1: Discovery & Normalization - Unify raw endpoint telemetry into canonical catalog." },
+      { "id": 14, "text": "Obj 2: Entitlement Balancing - Real-time seat tracking with 30/60/90-day renewal warnings." },
+      { "id": 16, "text": "Obj 3: Dynamic Risk Engine - Formulate 5-factor mathematical risk index (0-100)." },
+      { "id": 18, "text": "Obj 4: Tamper-Evident Evidence - SHA-256 audit log producing instant compliance dossiers." },
+      { "id": 20, "text": "PROBLEM ALIGNMENT" },
+      { "id": 22, "text": "Obj 1 resolves spreadsheet drift. Obj 2 eliminates vendor audit penalties." },
+      { "id": 24, "text": "Obj 3 replaces subjective risk triage. Obj 4 eliminates weeks of audit evidence assembly." },
+      { "id": 26, "text": "Architecture: Python Telemetry Agent · Lightweight Server · Zero-Dependency Web UI · JWT RBAC" }
+    ]
+  },
+  "slide6": {
+    "shapes": [
+      { "id": 2, "text": "Research Gap and Proposed Contribution" },
+      { "id": 4, "text": "1. Discovery & Normalization: Eliminates naming variance by mapping raw endpoint titles into unified canonical software records." },
+      { "id": 7, "text": "2. Approval Requisition Chain: Replaces informal email requests with an auditable procurement portal and policy checks." },
+      { "id": 10, "text": "3. Continuous Policy Engine: Enforces POL-001 through POL-004 to block prohibited publishers, versions, and departments." },
+      { "id": 13, "text": "4. License Entitlement Ledger: Reconciles purchased seats against deployed instances; prevents over-deployment fines." },
+      { "id": 16, "text": "5. Shadow IT & Risk Engine: Flags unauthorized software and computes dynamic risk scores for prioritized remediation." },
+      { "id": 19, "text": "6. Cryptographic Audit Dossiers: Tamper-evident evidence repository generating audit-ready PDF packages in seconds." }
+    ]
+  },
+  "slide7": {
+    "shapes": [
+      { "id": 2, "text": "Proposed Methodology" },
+      { "id": 4, "text": "10-Step Continuous Governance Lifecycle" },
+      { "id": 5, "text": "1. Discover -> 2. Identify -> 3. Authorize -> 4. Validate -> 5. Monitor -> 6. Detect -> 7. Risk-Score -> 8. Remediate -> 9. Audit -> 10. Report. Operates as an iterative Agile closed loop." },
+      { "id": 7, "text": "Three Platform Architectural Pillars" },
+      { "id": 8, "text": "COLLECT: Python telemetry agent, canonical normalization, centralized host registry.\nEVALUATE: Configurable policy rules, license entitlement balancer, dynamic risk scoring.\nACT & EVIDENCE: Renewal alerts, SHA-256 audit chaining, printable regulatory dossiers." },
+      { "id": 9, "text": "Dynamic Risk Formula: Risk = Policy Sev (0-35) + License Risk (0-25) + Criticality (0-20) + Unauthorized Status (0-20) + Exposure Time (0-20)" },
+      { "id": 11, "text": "Low (0-30): Approved" },
+      { "id": 13, "text": "Med (31-60): Renewal" },
+      { "id": 15, "text": "High (61-80): Deficit" },
+      { "id": 17, "text": "Critical (81-100): Prohibited" }
+    ]
+  },
+  "slide8": {
+    "shapes": [
+      { "id": 2, "text": "Tools, Technologies, and Resources" },
+      { "id": 5, "text": "Development Stack & Architecture" },
+      { "id": 6, "text": "Frontend UI: Vanilla HTML5, modern CSS3 (acrylic glassmorphism), ES6 JavaScript.\nBackend / Logic: Native PowerShell HttpListener server daemon, Python endpoint scanner simulation.\nSecurity: Tokenized session authentication, Role-Based Access Control (Admin, SAM Manager, Auditor)." },
+      { "id": 8, "text": "Testing Environment & Selection Justification" },
+      { "id": 9, "text": "Testing Environment: Synthetic multi-department dataset across Engineering, Finance, HR, and Operations on 6 heterogeneous endpoints with 5 commercial license pools (Adobe, Microsoft, Atlassian, JetBrains, Salesforce).\nJustification: Pure client-side zero-dependency architecture guarantees 100% forensic portability across university labs without configuration conflicts." }
+    ]
+  },
+  "slide9": {
+    "shapes": [
+      { "id": 2, "text": "Work Completed So Far (50% Scope Milestone)" },
+      { "id": 3, "text": "Governance Area" },
+      { "id": 4, "text": "Phase 1: 50% Deliverables Completed" },
+      { "id": 5, "text": "Discovery" },
+      { "id": 7, "text": "Excel sheets, quickly outdated" },
+      { "id": 10, "text": "Automated multi-host discovery & canonical normalization (100% visibility)" },
+      { "id": 11, "text": "Entitlements" },
+      { "id": 13, "text": "Manual invoice cross-checks" },
+      { "id": 16, "text": "Active entitlement ledger; flags Jira deficit (-3 seats) & 30/60/90d renewals" },
+      { "id": 17, "text": "Dashboard" },
+      { "id": 19, "text": "Siloed departmental files" },
+      { "id": 22, "text": "Executive dashboard: 87% compliance gauge, KPI summary & case monitoring" },
+      { "id": 23, "text": "Security" },
+      { "id": 25, "text": "Unauthenticated, plain Excel" },
+      { "id": 28, "text": "Secure tokenized login, zero stored credentials, 0 SonarLint issues" },
+      { "id": 30, "text": "Current Status: 50% Core Baseline fully functional at http://localhost:5500; validated and ready for evaluation." }
+    ]
+  },
+  "slide10": {
+    "namedShapes": [
+      { "name": "Rectangle 6", "text": "Project Timeline and Future Work (Remaining 50%)" },
+      { "name": "Rectangle 1", "text": "Phase 1: Completed Baseline (Weeks 1-10 · 50% Scope)" },
+      { "name": "Rectangle 2", "text": "• Multi-host endpoint discovery & canonical title normalization.\n• Baseline license entitlement tracking, deficit calculations, and expiry schedules.\n• Secure tokenized authentication & zero-dependency web prototype deployment.\n• Literature review, ISO/IEC 19770-1 gap analysis, and SonarLint code verification." },
+      { "name": "Rectangle 3", "text": "Phase 2 & 3: Future Enhancements (Weeks 11-20 · Remaining 50%)" },
+      { "name": "Rectangle 4", "text": "• Weeks 11-13: Dynamic risk calculation daemon & CVE vulnerability feed correlation.\n• Weeks 14-16: Automated closed-loop endpoint quarantine & ticketing integration.\n• Weeks 17-18: Cryptographic SHA-256 audit chaining & 5 downloadable regulatory PDF dossiers.\n• Weeks 19-20: NFSU lab testing, final dissertation documentation & viva defense." }
+    ]
+  },
+  "slide11": {
+    "shapes": [
+      { "id": 2, "text": "Expected Outcomes and Conclusion" },
+      { "id": 4, "text": "Expected Deliverables" },
+      { "id": 5, "text": "• Operational GRC-SAM web platform with live telemetry.\n• 5 ISO/IEC 19770-1 compliant audit reporting dossiers.\n• Complete open-source code repository and Minor Project Thesis." },
+      { "id": 7, "text": "Potential Benefits" },
+      { "id": 8, "text": "• 100% real-time software license visibility.\n• Eliminates unbudgeted software vendor audit penalties.\n• Reclaims 15-30% in software expenditure through unused license harvesting.\n• Proactively blocks Shadow IT security risks." },
+      { "id": 10, "text": "Anticipated Limitations & Summary" },
+      { "id": 11, "text": "• Limitations: Initial prototype uses simulated endpoint telemetry; full enterprise deployment requires domain admin privileges.\n• Summary: Phase 1 (50% scope) successfully establishes an auditable, continuous GRC software asset baseline on schedule." }
+    ]
+  },
+  "slide12": {
+    "namedShapes": [
+      { "name": "Rectangle 3", "text": "References and Committee Discussion" },
+      { "name": "Rectangle 1", "text": "Questions & Feedback?" },
+      { "name": "Rectangle 2", "text": "[1] ISO/IEC 19770-1:2017, IT asset management systems - Part 1: Requirements, ISO, 2017.\n[2] R. Adams and D. Smith, 'Best Practices for SAM and License Optimization,' Gartner, 2022.\n[3] BSA, 'Seizing Opportunity Through License Compliance,' BSA Global Software Survey, 2020.\n[4] NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems, NIST, 2020.\n[5] Microsoft Corp., 'Software Asset Management (SAM) Guidance,' Microsoft Learn, 2021.\n\nStudent: Jenil Dalal (250104002006) | Guide: Dr. Siddharth Dabhade | School of Management Studies, NFSU" }
+    ]
+  }
+}
